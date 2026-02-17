@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RGAA Express — Score heuristique</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">Because Accessibility Matters</p>
+        <div class="logo-wrap">
+          <img src="./assets/access-matter-logo.svg" alt="Access Matter" class="logo" />
+        </div>
+        <p class="lead">
+          application pour estimer un pourcentage de conformite au RGAA 4.1.2. Le score est heuristique et ne repose pas sur
+          l'audit humain
+        </p>
+      </section>
+
+      <section class="card">
+        <form id="analyze-form" class="form">
+          <label class="label" for="url">Quel site voulez-vous analyser sur l'accessibilite ?</label>
+          <div class="input-cta">
+            <input id="url" name="url" type="url" placeholder="https://exemple.fr" required />
+            <button id="analyze" type="submit">Analyser</button>
+          </div>
+          <div class="options">
+            <label class="toggle">
+              <input id="use-proxy" type="checkbox" checked />
+              <span>Utiliser un proxy CORS (recommande)</span>
+            </label>
+            <label class="toggle">
+              <input id="use-html" type="checkbox" />
+              <span>Analyser un HTML colle (sans requete reseau)</span>
+            </label>
+          </div>
+          <textarea id="html-input" rows="8" placeholder="Colle ici le HTML a analyser" hidden></textarea>
+          <p class="hint">Si le site bloque le chargement, essaye le proxy ou colle le HTML.</p>
+          <p class="ref">
+            Referentiel officiel utilise: RGAA 4.1.2 — 
+            <a href="https://accessibilite.numerique.gouv.fr/methode/introduction/" target="_blank" rel="noopener">Introduction</a> ·
+            <a href="https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/" target="_blank" rel="noopener">Criteres et tests</a> ·
+            <a href="https://accessibilite.numerique.gouv.fr/methode/glossaire/" target="_blank" rel="noopener">Glossaire</a> ·
+            <a href="https://accessibilite.numerique.gouv.fr/methode/environnement-de-test/" target="_blank" rel="noopener">Environnement de test</a>
+          </p>
+        </form>
+      </section>
+
+      <section class="card" id="result" hidden>
+        <div class="score">
+          <div>
+            <p class="score-label">Score auto RGAA 4.1.2</p>
+            <p class="score-value" id="score">--%</p>
+            <p class="muted" id="score-range"></p>
+          </div>
+          <div class="score-meta">
+            <p id="tested">Aucune analyse</p>
+            <p class="muted" id="coverage">Couverture auto: --</p>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="controls">
+          <label class="toggle">
+            <input id="show-all" type="checkbox" />
+            <span>Afficher tous les criteres RGAA</span>
+          </label>
+        </div>
+        <div id="details" class="details"></div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-card">
+          <h3>Accessmatter, la conformite accessible</h3>
+          <p>Un outil pour estimer, prioriser et suivre votre conformite RGAA.</p>
+          <a href="#" aria-label="Decouvrir Accessmatter">Decouvrir Accessmatter</a>
+          <img src="./assets/card-01.png" alt="Certified RGAA 100% Accessmatter" class="footer-card-image" />
+        </div>
+        <p class="footer-important">
+          <strong>Important</strong> — Le RGAA complet impose des tests manuels (clavier, lecteurs d'ecran, contenus multimedia, parcours metier). Ce score est un indicateur rapide, pas une validation officielle.
+        </p>
+        <div class="footer-meta">
+          <a href="https://www.floriancasanova.com" target="_blank" rel="noopener">Credit</a>
+          <span>Copyright Accessmatter 2026</span>
+        </div>
+      </footer>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

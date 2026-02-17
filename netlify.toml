@@ -1,0 +1,9 @@
+[build]
+functions = "netlify/functions"
+publish = "."
+
+[[redirects]]
+from = "/api/fetch"
+to = "/.netlify/functions/fetch"
+status = 200
+force = true
